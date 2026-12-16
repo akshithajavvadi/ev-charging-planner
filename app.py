@@ -4,7 +4,7 @@ import math
 import pandas as pd
 import streamlit as st
 
-from tqm_helpers import (
+from planning_helpers import (
     TARGET_OPTIONS,
     pareto_table,
     priority_changes_with_target,
@@ -49,7 +49,7 @@ st.markdown(
 st.markdown(
     """
     <div class="hero">
-      <div class="hero-kicker">Total Quality Management · Decision-support tool</div>
+      <div class="hero-kicker">Data analytics · Decision-support tool</div>
       <h1>EV Adoption & Public Charging Infrastructure Planner</h1>
       <p>Explore projected electric-vehicle adoption, compare charging-planning assumptions, and identify regions with the largest estimated public charging-point requirements.</p>
     </div>
@@ -63,19 +63,15 @@ st.markdown(
 # Find the corrected planning CSV first, then fall back to the original filename.
 APP_DIR = Path(__file__).resolve().parent
 DATA_CANDIDATES = [
-    APP_DIR / "TQM NEW" / "EV_charging_planning_results_CORRECTED.csv",
-    APP_DIR / "TQM NEW" / "EV_charging_planning_results(4).csv",
-    APP_DIR / "TQM NEW" / "EV_charging_planning_results.csv",
-    APP_DIR / "EV_charging_planning_results_CORRECTED.csv",
-    APP_DIR / "EV_charging_planning_results(4).csv",
+    APP_DIR / "data" / "EV_charging_planning_results.csv",
     APP_DIR / "EV_charging_planning_results.csv",
 ]
 DATA_FILE = next((candidate for candidate in DATA_CANDIDATES if candidate.exists()), DATA_CANDIDATES[0])
 
 if not DATA_FILE.exists():
     st.error(
-        "Dataset not found. Expected `TQM NEW/EV_charging_planning_results.csv` "
-        "inside the project folder. Keep this app file in the main TQMproject folder."
+        "Dataset not found. Expected `data/EV_charging_planning_results.csv` "
+        "inside the project folder. Run the app from the repository root: `streamlit run app.py`."
     )
     st.stop()
 
@@ -601,7 +597,7 @@ with quality_tab:
     st.subheader("Automated quality checks on the data and calculations")
     st.markdown(
         "<div class='section-note'>These checks re-test the loaded data and the formulas every time the app runs "
-        "(the Check step of PDCA). They test calculation logic and internal consistency. They cannot confirm that the "
+        "(automated data validation). They test calculation logic and internal consistency. They cannot confirm that the "
         "charging-point counts in the source data are true in the real world.</div>",
         unsafe_allow_html=True,
     )
@@ -634,6 +630,6 @@ with methodology_tab:
 
 st.divider()
 st.markdown(
-    "<div class='small-note'>Built for the TQM project: Electric Vehicle Adoption and Public Charging Infrastructure Planning. Results are scenario-based estimates intended to support transparent comparison of planning assumptions.</div>",
+    "<div class='small-note'>EV adoption and public charging infrastructure planning. Results are scenario-based estimates intended to support transparent comparison of planning assumptions.</div>",
     unsafe_allow_html=True,
 )

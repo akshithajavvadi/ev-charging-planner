@@ -1,6 +1,6 @@
 """
-tqm_helpers.py : pure-pandas helpers used by the Streamlit app (no Streamlit code in here,
-so every function can be tested on its own with test_tqm_helpers.py).
+planning_helpers.py : pure-pandas helpers used by the Streamlit app (no Streamlit code in here,
+so every function can be tested on its own with test_planning_helpers.py).
 
 Columns expected in the planning CSV:
     Region, Scenario, 2025 EV LDVs per point, 2035 EV LDV stock (projected),

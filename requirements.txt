@@ -1,3 +1,2 @@
-# Run `pip freeze` on your own machine and pin the exact versions you tested with, e.g. streamlit==1.xx.x
-streamlit
-pandas
+streamlit==1.68.0
+pandas==3.1.2

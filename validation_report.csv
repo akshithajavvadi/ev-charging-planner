@@ -1,0 +1,14 @@
+Check,Result,Detail
+No duplicate records in cleaned_EV_data.csv,PASS,"0 duplicates in 21,694 rows"
+World EV stock 2025 (all modes) = 167.42M,PASS,"167,420,000"
+Naive sum of all rows would overcount (defect #2),PASS,"naive 1,112,789,586 vs World 167,420,000 = 6.6x"
+BEV+PHEV+FCEV vs EV total within 1% (source-data note),PASS,"parts 168,468,700 vs total 167,420,000 (0.63%)"
+"Top-3 car EV sales share 2025 = Norway, Denmark, Nepal",PASS,"Norway 97%, Denmark 71%, Nepal 68%"
+2035 EV LDV stock in planning CSV = Cars+Vans EV stock in cleaned data,PASS,"18/18 region-scenario pairs, max diff 0.0"
+Target table: 54 rows present,PASS,"54 rows, 54 matched"
+Points required matches ceil(stock / target) in all rows,PASS,0 mismatches
+"Additional points matches max(required - projected, 0)",PASS,0 mismatches
+Gap % matches additional / projected x 100,PASS,
+Regional priorities exclude World,PASS,48 rows
+Priority ranks are dense (ties share a rank),PASS,
+"Target-11 regional total (CPS+STEPS) = 33,805,916 (Tableau cross-check)",PASS,"33,805,916"
