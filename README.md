@@ -1,5 +1,7 @@
 # EV Adoption and Public Charging Infrastructure Planning
 
+[🚀 **Try the Live EV Charging Planner App**](https://ev-charging-planner.streamlit.app)
+
 How many public EV chargers will the world need by 2035, and where first? This project answers that with a scenario analysis built in **Python, SQL, Tableau and Streamlit**, using the IEA Global EV Outlook 2026 data.
 
 ![Regional priorities in the planner app](images/app_regional_priorities.png)
